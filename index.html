@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tushar Tamkhane | Frontend Developer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config"> 
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#9f0519",
+                    "on-background": "#f9f5f8",
+                    "secondary-fixed-dim": "#ceb9ff",
+                    "inverse-surface": "#fcf8fb",
+                    "on-secondary-container": "#f8f1ff",
+                    "surface-tint": "#85adff",
+                    "tertiary": "#a1faff",
+                    "outline-variant": "#48474a",
+                    "on-surface-variant": "#adaaad",
+                    "on-tertiary-container": "#00575b",
+                    "surface-bright": "#2c2c2f",
+                    "primary-fixed": "#6c9fff",
+                    "on-surface": "#f9f5f8",
+                    "inverse-primary": "#005bc2",
+                    "on-secondary-fixed": "#41009a",
+                    "tertiary-fixed": "#00f4fe",
+                    "on-tertiary": "#006165",
+                    "primary-dim": "#0070eb",
+                    "surface-container-highest": "#262528",
+                    "surface": "#0e0e10",
+                    "surface-container-low": "#131315",
+                    "secondary-dim": "#874cff",
+                    "on-tertiary-fixed": "#004346",
+                    "error": "#ff716c",
+                    "outline": "#767577",
+                    "on-primary": "#002c65",
+                    "primary": "#85adff",
+                    "surface-variant": "#262528",
+                    "on-tertiary-fixed-variant": "#006266",
+                    "on-secondary-fixed-variant": "#6300e2",
+                    "secondary": "#ac89ff",
+                    "error-dim": "#d7383b",
+                    "tertiary-fixed-dim": "#00e5ee",
+                    "tertiary-dim": "#00e5ee",
+                    "on-error": "#490006",
+                    "inverse-on-surface": "#565457",
+                    "secondary-fixed": "#dac9ff",
+                    "secondary-container": "#7000ff",
+                    "tertiary-container": "#00f4fe",
+                    "on-error-container": "#ffa8a3",
+                    "on-primary-fixed-variant": "#002a61",
+                    "surface-container-lowest": "#000000",
+                    "background": "#0e0e10",
+                    "on-secondary": "#290067",
+                    "surface-container": "#19191c",
+                    "primary-container": "#6c9fff",
+                    "primary-fixed-dim": "#5191ff",
+                    "on-primary-fixed": "#000000",
+                    "surface-dim": "#0e0e10",
+                    "on-primary-container": "#00214f",
+                    "surface-container-high": "#1f1f22"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+      
+      
+    </script>
+<style>
+    html {
+  scroll-behavior: smooth;
+}
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-card {
+            background: rgba(38, 37, 40, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(72, 71, 74, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #85adff 0%, #ac89ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head> <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  emailjs.init("-ehPZdqP1Z4Ld57Ei");
+
+  const form = document.getElementById("contact-form");
+  const btn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    btn.innerText = "Sending...";
+    btn.disabled = true;
+
+    emailjs.send("service_i4fdtk9", "template_or8p7jm", {
+      from_name: form.from_name.value,
+      from_email: form.from_email.value,
+      message: form.message.value,
+    })
+    .then(() => {
+      btn.innerText = "Sent ✅";
+      form.reset();
+    })
+    .catch(() => {
+      btn.innerText = "Failed ❌";
+    })
+    .finally(() => {
+      setTimeout(() => {
+        btn.innerText = "Send Inquiry";
+        btn.disabled = false;
+      }, 2000);
+    });
+
+  });
+
+});
+</script>
+<body class="bg-surface text-on-surface selection:bg-primary/30 scroll-smooth overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131315]/70 backdrop-blur-xl shadow-[0px_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-4">
+<div class="text-xl font-bold tracking-tighter text-[#f9f5f8] font-headline">Tushar</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#85adff] font-bold border-b-2 border-[#85adff] pb-1 font-manrope tracking-tighter" href="#hero">Work</a>
+<a class="text-[#adaaad] hover:text-[#f9f5f8] transition-colors font-manrope tracking-tighter" href="#skills">Skills</a>
+<a class="text-[#adaaad] hover:text-[#f9f5f8] transition-colors font-manrope tracking-tighter" href="#experience">Experience</a>
+<a class="text-[#adaaad] hover:text-[#f9f5f8] transition-colors font-manrope tracking-tighter" href="#education">Education</a>
+<a class="text-[#adaaad] hover:text-[#f9f5f8] transition-colors font-manrope tracking-tighter" href="#contact">Contact</a>
+</div>
+<a href="./assets/resume.pdf" download
+  class="bg-gradient-to-br from-primary to-primary-dim px-6 py-2 rounded-xl text-on-primary font-bold hover:scale-95 transition-transform duration-200">
+  Download Resume
+</a>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="min-h-screen pt-32 flex flex-col items-center justify-center relative overflow-hidden px-8" id="hero">
+<!-- Glow effects -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] -z-10"></div>
+<div class="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1">
+<p class="text-primary tracking-[0.2em] font-label text-sm font-bold mb-6">HI THERE, WELCOME</p>
+<h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter leading-tight mb-8 font-headline">
+                    Hi, I'm <span class="text-gradient">Tushar</span> — <br/>
+                    Frontend Developer
+                </h1>
+<p class="text-on-surface-variant text-xl max-w-lg mb-10 leading-relaxed">
+                    Crafting immersive, performance-driven web experiences with a focus on React, precision engineering, and elegant user interfaces.
+                </p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-gradient-to-br from-primary to-primary-dim text-on-primary px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20" href="#work">
+                        View Projects
+                    </a>
+<<a href="./assets/resume.pdf" download
+  class="glass-card text-on-surface px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all">
+  Download Resume
+</a>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center relative">
+<div class="relative w-72 h-72 md:w-96 md:h-96">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-[3rem] rotate-6 opacity-20 blur-2xl"></div>
+<img 
+  src="./assets/profile.jpg" 
+  alt="Tushar Tamkhane"
+  class="w-full h-full object-cover rounded-[3rem] border border-outline-variant/20 shadow-2xl relative z-10 animate-[bounce_4s_ease-in-out_infinite]"
+/>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="glass-card p-12 rounded-[2rem] flex flex-col md:flex-row gap-16 items-center">
+<div class="md:w-1/3">
+<h2 class="text-5xl font-bold tracking-tighter font-headline mb-4">About Me</h2>
+<div class="w-20 h-1.5 bg-primary rounded-full"></div>
+</div>
+<div class="md:w-2/3">
+<p class="text-2xl text-on-surface leading-snug font-headline font-medium mb-6">
+                        I am a passionate React developer dedicated to building clean, accessible, and high-performance user interfaces.
+                    </p>
+<p class="text-on-surface-variant text-lg leading-relaxed">
+                        Currently pursuing my B.Tech in IT at IPS Academy, Indore. I thrive at the intersection of design and engineering, ensuring every line of code translates into a seamless user experience. My focus lies in modern frontend stacks, modular component architecture, and pixel-perfect implementation.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-32 px-8" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<span class="text-secondary font-label font-bold tracking-widest text-xs uppercase">Stack &amp; Tools</span>
+<h2 class="text-5xl font-bold tracking-tighter mt-4 font-headline">Technical Arsenal</h2><p class="text-on-surface-variant text-lg mt-4 max-w-2xl mx-auto">My Tools for Crafting Digital Experiences</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-6"><!-- React -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">deployed_code</span>
+</div>
+<span class="font-headline font-bold text-on-surface">React.js</span>
+</div>
+<!-- JavaScript -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">javascript</span>
+</div>
+<span class="font-headline font-bold text-on-surface">JavaScript</span>
+</div>
+<!-- HTML5 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">html</span>
+</div>
+<span class="font-headline font-bold text-on-surface">HTML5</span>
+</div>
+<!-- CSS3 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">css</span>
+</div>
+<span class="font-headline font-bold text-on-surface">CSS3</span>
+</div>
+<!-- Tailwind -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">palette</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Tailwind</span>
+</div>
+<!-- Bootstrap -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">grid_view</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Bootstrap</span>
+</div>
+<!-- Hooks -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">webhook</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Hooks</span>
+</div>
+<!-- REST APIs -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">api</span>
+</div>
+<span class="font-headline font-bold text-on-surface">REST APIs</span>
+</div>
+<!-- Git -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">account_tree</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Git</span>
+</div>
+<!-- Vercel -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:-translate-y-2 transition-all duration-300 group cursor-default">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary">cloud_upload</span>
+</div>
+<span class="font-headline font-bold text-on-surface">Vercel</span>
+</div></div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-32 px-8 bg-surface-container-low" id="experience">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-5xl font-bold tracking-tighter font-headline mb-20 text-center">Experience</h2>
+<div class="relative max-w-4xl mx-auto">
+<!-- Vertical Line -->
+<div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-surface-container-highest rounded-full"></div>
+<!-- Item 1 -->
+<div class="flex flex-col md:flex-row items-center justify-between mb-24 w-full">
+<div class="md:w-[45%] text-right order-2 md:order-1 mt-8 md:mt-0">
+<h3 class="text-2xl font-bold font-headline text-on-surface">Web Development Intern</h3>
+<p class="text-primary font-bold mb-4">Brainwave Matrix Solutions</p>
+<p class="text-on-surface-variant leading-relaxed">Built responsive UI architectures, managed complex state with React, and implemented performance optimizations that reduced load times. Collaborated via Git/GitHub in a fast-paced environment.</p>
+</div>
+<div class="relative z-10 flex items-center justify-center w-12 h-12 bg-tertiary rounded-full border-4 border-surface shadow-[0_0_20px_rgba(161,250,255,0.4)] order-1 md:order-2">
+<span class="material-symbols-outlined text-on-tertiary text-sm">work</span>
+</div>
+<div class="md:w-[45%] order-3 text-left pl-8 hidden md:block">
+<span class="text-on-surface-variant font-bold tracking-widest uppercase text-sm">June — Aug 2025</span>
+</div>
+<!-- Mobile Date -->
+<div class="md:hidden order-3 text-on-surface-variant font-bold mt-2">June — Aug 2025</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col md:flex-row items-center justify-between w-full">
+<div class="md:w-[45%] order-1 text-right pr-8 hidden md:block">
+<span class="text-on-surface-variant font-bold tracking-widest uppercase text-sm">2024</span>
+</div>
+<div class="relative z-10 flex items-center justify-center w-12 h-12 bg-secondary rounded-full border-4 border-surface shadow-[0_0_20px_rgba(172,137,255,0.4)] order-1 md:order-2">
+<span class="material-symbols-outlined text-on-secondary text-sm">terminal</span>
+</div>
+<div class="md:w-[45%] order-2 md:order-3 text-left mt-8 md:mt-0">
+<h3 class="text-2xl font-bold font-headline text-on-surface">Technology Simulation</h3>
+<p class="text-secondary font-bold mb-4">Citi ICG Technology</p>
+<p class="text-on-surface-variant leading-relaxed">Engineered a Java-based risk visualization tool. Architected complex UML diagrams for enterprise-grade software and simulated full-stack development cycles.</p>
+</div>
+<!-- Mobile Date -->
+<div class="md:hidden order-3 text-on-surface-variant font-bold mt-2">2024</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-32 px-8" id="work">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-20">
+<div>
+<h2 class="text-5xl font-bold tracking-tighter font-headline mb-4">Selected Works</h2>
+<p class="text-on-surface-variant text-xl">A glimpse into my coding journey.</p>
+</div>
+<button class="hidden md:block text-primary font-bold border-b-2 border-primary pb-1">View All GitHub</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group relative surface-container-highest rounded-3xl overflow-hidden border border-outline-variant/10 hover:border-primary/20 transition-all">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern minimalist user interface of a task management application showing dark mode cards and productivity charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtcjUpsX_N7WN_jacftcs5vMkv9YLFif_TFC7ftAewhM0EqRDQLGvtwtZ7bWdq7ppPPsRbKwPhTwlQRRHakDsFbd2q6mz8Fak0P_Z4WmfGyXcSVhk7spQRyB-yS5YKt2KZl2qsEaoLh_aqcKXzdsQL3DfslCzo4CK9jUQRZvjzzKVkp9ZF3tpjIQrm7mkY92D_DineIIo5eIxt5ZOWTp8PJhfy2-dwpMjrXJ_H0jbmmBTv4-Z-h7nsAhvF198mcH3kG_XwK-jNSChZ"/>
+</div>
+<div class="p-10">
+<div class="flex gap-2 mb-6">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">React</span>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">Tailwind</span>
+</div>
+<h3 class="text-3xl font-bold font-headline mb-4">Task Manager App</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                            A productivity powerhouse designed for modern teams, featuring real-time syncing and drag-and-drop task orchestration.
+                        </p>
+<div class="flex gap-4">
+
+  <!-- Live Demo -->
+  <a href="https://smart-taskmanager.vercel.app" target="_blank"
+    class="bg-primary text-on-primary px-6 py-2 rounded-xl font-bold hover:bg-primary-dim transition-colors flex items-center gap-2">
+    
+    <span class="material-symbols-outlined">open_in_new</span>
+    Live Demo
+  </a>
+
+  <!-- GitHub Repo -->
+  <a href="https://github.com/tushartamkhane" target="_blank"
+    class="glass-card px-6 py-2 rounded-xl font-bold hover:bg-surface-container-high transition-colors flex items-center gap-2">
+    
+    <span class="material-symbols-outlined">code</span>
+    Source Code
+  </a>
+
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative surface-container-highest rounded-3xl overflow-hidden border border-outline-variant/10 hover:border-secondary/20 transition-all">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Dynamic data dashboard with glowing neon lines and interactive graphs displayed on a dark sleek monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHCC_Fa0GzVTmRqmp_I2QfCoxop6xsXGLJ09gXSItdehhiFjMRqZPaBYJSxPUpeyAWILZxE0xy3hz8VcyZ3iwrCFa_CvM0qJlqy1eFhGDIjfx18wI7OwL3U1CB2qz200BM0KpHVOon9pu7aNIxnIeAik_LRcfXjYMxCSKd9I3zEHIMHLhRSzPf_yEaxUSQs4s5e-ZAoreC1FdVzutpqhG0a8bWdeDk7rholz3lEGDpyY-NBAS2Y-Onujots_S2cDRU0SH49uSZNLaI"/>
+</div>
+<div class="p-10">
+<div class="flex gap-2 mb-6">
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">Java</span>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">Risk Analysis</span>
+</div>
+<h3 class="text-3xl font-bold font-headline mb-4">Risk Visualizer</h3>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                            Built during the Citi simulation, this tool visualizes financial risk factors through interactive UML-driven components.
+                        </p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-xl font-bold hover:bg-primary-dim transition-colors">Case Study</button>
+<button class="glass-card px-6 py-2 rounded-xl font-bold hover:bg-surface-container-high transition-colors">GitHub</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Education Section -->
+<section class="py-32 px-8 bg-surface-container-low" id="education">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-5xl font-bold tracking-tighter font-headline mb-20">Academic Background</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="glass-card p-10 rounded-[2rem] border-l-4 border-primary">
+<span class="text-primary font-bold font-label text-sm tracking-[0.2em] uppercase block mb-4">2023 — 2027</span>
+<h3 class="text-2xl font-bold font-headline mb-2">B.Tech in Information Technology</h3>
+<p class="text-on-surface-variant text-lg">IPS Academy, Indore</p>
+<p class="mt-6 text-on-surface/60 font-medium">Focused on advanced data structures, web architectures, and system design.</p>
+</div>
+<div class="glass-card p-10 rounded-[2rem] border-l-4 border-secondary">
+<span class="text-secondary font-bold font-label text-sm tracking-[0.2em] uppercase block mb-4">Graduated 2023</span>
+<h3 class="text-2xl font-bold font-headline mb-2">Higher Secondary Education</h3>
+<p class="text-on-surface-variant text-lg">Seva Sadan, Burhanpur</p>
+<p class="mt-6 text-on-surface/60 font-medium">Majored in Physics, Chemistry, and Mathematics with a passion for computer science.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-32 px-8" id="contact">
+  <div class="max-w-4xl mx-auto">
+    
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold tracking-tighter font-headline mb-4">Let's Build Something</h2>
+      <p class="text-on-surface-variant text-xl">Ready to bring your ideas to life? Drop a message.</p>
+    </div>
+
+    <div class="glass-card p-12 rounded-[2rem]">
+
+      <form id="contact-form" class="space-y-8">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Your Name</label>
+            <input name="from_name" type="text" required
+              class="w-full bg-surface-container-low border-b border-outline-variant/30 focus:border-primary px-0 py-4 outline-none text-on-surface"
+              placeholder="John Doe" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Email Address</label>
+            <input name="from_email" type="email" required
+              class="w-full bg-surface-container-low border-b border-outline-variant/30 focus:border-primary px-0 py-4 outline-none text-on-surface"
+              placeholder="john@example.com" />
+          </div>
+
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-on-surface-variant tracking-widest uppercase">Message</label>
+          <textarea name="message" rows="4" required
+            class="w-full bg-surface-container-low border-b border-outline-variant/30 focus:border-primary px-0 py-4 outline-none text-on-surface resize-none"
+            placeholder="Tell me about your project..."></textarea>
+        </div>
+
+        <button id="submitBtn"
+          class="w-full bg-gradient-to-br from-primary to-primary-dim text-on-primary py-5 rounded-xl font-bold text-lg transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-xl shadow-primary/20">
+          Send Inquiry
+        </button>
+
+      </form>
+
+      <!-- Footer inside contact -->
+      <div class="mt-12 pt-12 border-t border-outline-variant/15 flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex gap-8">
+          <a href="https://linkedin.com/in/tushartamkhane" target="_blank">LinkedIn</a>
+          <a href="https://github.com/tushartamkhane" target="_blank">GitHub</a>
+        </div>
+        <div class="text-on-surface-variant font-medium">tushartamkhane01@gmail.com</div>
+      </div>
+
+    </div>
+  </div>
+</section>
