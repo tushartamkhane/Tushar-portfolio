@@ -103,8 +103,11 @@
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
-    </style>
-</head> <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    </style> 
+</head> 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
@@ -145,6 +148,76 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+emailjs.init({
+  publicKey: "YOUR_PUBLIC_KEY",
+});
+
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("submitBtn");
+  btn.innerText = "Sending...";
+  btn.disabled = true;
+
+  emailjs.sendForm(
+    "YOUR_SERVICE_ID",
+    "YOUR_TEMPLATE_ID",
+    this
+  )
+  .then(() => {
+    alert("Message sent successfully!");
+    this.reset();
+  })
+  .catch((error) => {
+    console.error("EmailJS Error:", error);
+    alert("Failed to send message. Please try again.");
+  })
+  .finally(() => {
+    btn.innerText = "Send Inquiry";
+    btn.disabled = false;
+  });
+});
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  // Initialize EmailJS
+  emailjs.init({
+    publicKey: "-ehPZdqP1Z4Ld57Ei",
+  });
+
+  // Contact Form
+  const contactForm = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("submitBtn");
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    submitBtn.innerText = "Sending...";
+    submitBtn.disabled = true;
+
+    emailjs.sendForm(
+      "service_i4fdtk9",
+      "template_or8p7jm",
+      contactForm
+    )
+    .then(function () {
+      alert("Thank you! Your inquiry has been sent successfully.");
+      contactForm.reset();
+    })
+    .catch(function (error) {
+      console.error("EmailJS Error:", error);
+      alert("Unable to send your message. Please try again.");
+    })
+    .finally(function () {
+      submitBtn.innerText = "Send Inquiry";
+      submitBtn.disabled = false;
+    });
+  });
+</script>
+
 <body class="bg-surface text-on-surface selection:bg-primary/30 scroll-smooth overflow-x-hidden">
 <!-- TopNavBar -->
 <nav class="fixed top-0 w-full z-50 bg-[#131315]/70 backdrop-blur-xl shadow-[0px_20px_40px_rgba(0,0,0,0.4)]">
